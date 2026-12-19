@@ -35,13 +35,11 @@ A migration foi preparada para preservar os demais eventos. Ela não apaga confi
 
 **Não execute novamente `sql/01-estrutura-rsvp.sql` neste projeto:** a estrutura compartilhada já existe. Também não execute `sql/02-configurar-evento-exemplo.sql`; a migration específica da Ana já faz o cadastro.
 
-### 2. Atualizar a Edge Function existente
+### 2. Edge Function: já está publicada
 
-Em **Edge Functions**, abra a função existente `rsvp-v18` e substitua o código pelo conteúdo completo de:
+A função `rsvp-v18` já está **ACTIVE**, na versão 3, com **Verify JWT desativado**. Conferi o código que está no Supabase: ele já aceita cadastro, alteração, faixa etária, acompanhantes, listagem e link privado do painel, preservando as regras por evento.
 
-`supabase/functions/rsvp-v18/index.ts`
-
-Depois clique em **Deploy updates**. Não crie outra função com outro nome. Mantenha **Verify JWT desativado**: a função faz sua própria validação por token aleatório do convidado e token secreto do painel.
+Portanto, **não precisa publicar outra função para a lista da Ana começar a funcionar**. O arquivo `supabase/functions/rsvp-v18/index.ts` do GitHub foi sincronizado com essa implementação compartilhada para manter o repositório coerente. Se decidir republicar para alinhar a versão/comentários, use o arquivo completo, não crie outra função e mantenha **Verify JWT desativado**.
 
 **Importante:** esta versão foi alinhada ao código compartilhado que já está publicado, preservando as regras configuráveis por evento, inclusive coleta de idade opcional e acompanhantes sem limite fixo (com limite técnico do banco). Não publique uma cópia antiga ou uma versão simplificada específica da Ana no projeto compartilhado.
 
