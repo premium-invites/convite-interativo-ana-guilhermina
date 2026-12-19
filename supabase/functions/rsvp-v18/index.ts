@@ -50,7 +50,7 @@ function normalizeCompanions(input: unknown, expected: number, collectAge: boole
   for (const raw of input) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
     const item = raw as Record<string, unknown>;
-    const nome = typeof item.nome === 'string' ? item.nome.normalize('NFKC').trim().replace(/\\s+/g, ' ') : '';
+    const nome = typeof item.nome === 'string' ? item.nome.normalize('NFKC').trim().replace(/\s+/g, ' ') : '';
     const parentesco = typeof item.parentesco === 'string' ? item.parentesco.trim().slice(0, 40) : '';
     const faixa = typeof item.faixa_etaria === 'string' ? item.faixa_etaria : '';
     if (nome.length < 2 || nome.length > 90 || /[\\u0000-\\u001f\\u007f]/.test(nome) || !parentesco || parentesco.length > 40) return null;
