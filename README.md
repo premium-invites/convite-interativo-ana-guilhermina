@@ -6,11 +6,12 @@ O modo de confirmação está ativado para a lista Supabase.
 
 ## Configuração do Supabase — ordem obrigatória
 1. Abra o projeto Supabase já usado pelo Premium Invites Studio.
-2. Em **SQL Editor**, execute `supabase/migrations/202612180001_rsvp_ana.sql`.
-3. Em **Edge Functions**, crie/publice a função `rsvp-v18` usando o arquivo `supabase/functions/rsvp-v18/index.ts`.
-4. Desative **Verify JWT** para essa função. A função valida token aleatório por convidado e o token privado do painel.
-5. Confira as secrets do projeto: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEYS` (ou `SUPABASE_ANON_KEY`) e `SUPABASE_SECRET_KEYS` (ou `SUPABASE_SERVICE_ROLE_KEY`). Nunca coloque a chave secreta no site.
-6. O SQL deixa notificações de e-mail desativadas. Não precisa configurar Resend para testar RSVP.
+2. Em **SQL Editor**, execute primeiro `sql/01-estrutura-rsvp.sql` (é idempotente para as tabelas existentes).
+3. Em **SQL Editor**, execute `supabase/migrations/202612180001_rsvp_ana.sql`.
+4. Em **Edge Functions**, crie/publice a função `rsvp-v18` usando o arquivo `supabase/functions/rsvp-v18/index.ts`.
+5. Desative **Verify JWT** para essa função. A função valida token aleatório por convidado e o token privado do painel.
+6. Confira as secrets do projeto: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEYS` (ou `SUPABASE_ANON_KEY`) e `SUPABASE_SECRET_KEYS` (ou `SUPABASE_SERVICE_ROLE_KEY`). Nunca coloque a chave secreta no site.
+7. O SQL deixa notificações de e-mail desativadas. Não precisa configurar Resend para testar RSVP.
 
 ## Dados já alinhados
 - Evento: `ana-guilhermina-19-02-2027`
