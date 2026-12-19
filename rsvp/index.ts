@@ -1,5 +1,5 @@
 /**
- * Premium Invites Studio | RSVP v1.4 | Supabase Edge Function
+ * Premium Invites Studio | RSVP v1.8.4 | Supabase Edge Function
  * Deploy com verify_jwt=false: ações de convidados usam token aleatório;
  * relatório privado EXIGE JWT de Supabase Auth + e-mail autorizado por evento.
  * Chaves secretas ficam exclusivamente nas variáveis do Supabase.

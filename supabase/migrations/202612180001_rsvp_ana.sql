@@ -15,7 +15,7 @@ begin
   end if;
   if not exists (select 1 from pg_constraint where conname='rsvp_acompanhantes_array') then
     alter table public.rsvp_confirmacoes add constraint rsvp_acompanhantes_array
-      check (jsonb_typeof(acompanhantes)='array' and jsonb_array_length(acompanhantes)<=20);
+      check (case when jsonb_typeof(acompanhantes)='array' then jsonb_array_length(acompanhantes)<=20 else false end);
   end if;
 end $$;
 

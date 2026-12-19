@@ -3,8 +3,8 @@
 -- ATENÇÃO: executar novamente revoga o link anterior (gera nova chave).
 -- Guarde o link retornado e envie SOMENTE à cliente. Não adicione ao site público.
 WITH parametros AS (
-  SELECT 'cliente-exemplo-2027'::text AS evento_id,        -- EDITE
-         'convite-interativo-NOME-REPOSITORIO'::text AS repositorio -- EDITE
+  SELECT 'ana-guilhermina-19-02-2027'::text AS evento_id,
+         'convite-interativo-ana-guilhermina'::text AS repositorio
 ), segredo AS (
   SELECT encode(extensions.gen_random_bytes(32),'hex') AS token
 ), cadastro AS (
@@ -22,4 +22,4 @@ SELECT 'https://premium-invites.github.io/' || p.repositorio ||
 FROM parametros p CROSS JOIN segredo s CROSS JOIN cadastro c;
 
 -- Para revogar SEM gerar outro link:
--- UPDATE public.rsvp_links_painel SET ativo=false WHERE evento_id='cliente-exemplo-2027';
+-- UPDATE public.rsvp_links_painel SET ativo=false WHERE evento_id='ana-guilhermina-19-02-2027';
