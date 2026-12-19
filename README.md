@@ -1,52 +1,98 @@
 # Ana Guilhermina — Premium Invites
 
-## Estado
-- Convite estático: GitHub Pages.
-- RSVP: Supabase Edge Function `rsvp-v18`, versão 1.8.5.
-- Evento: `ana-guilhermina-19-02-2027`.
-- Limite: 3 acompanhantes adicionais ao titular.
-- Dados obrigatórios: nome, parentesco/vínculo e faixa etária de cada pessoa.
-- Faixas: criança (0–10), adolescente (11–17), adulto (18+).
-- O convidado pode alterar a resposta no mesmo navegador.
-- E-mail automático permanece desativado durante os testes.
+## Ligação entre GitHub Pages e Supabase
 
-## Instalação no Supabase
-Use o projeto Supabase já compartilhado pelo Premium Invites Studio. Não crie outro projeto e não apague tabelas existentes.
+O convite não precisa de uma integração automática GitHub–Supabase para funcionar. O navegador abre o site publicado pelo GitHub Pages e o `config.js` faz as chamadas ao Supabase usando a URL e a chave pública do projeto. A Edge Function `rsvp-v18` recebe os cadastros, grava os dados e fornece a lista ao painel privado.
 
-1. Abra **SQL Editor** no projeto Supabase.
-2. Execute `sql/01-estrutura-rsvp.sql`. O script cria a estrutura comum do RSVP e preserva tabelas/dados já existentes.
-3. Execute `supabase/migrations/202612180001_rsvp_ana.sql`. Essa migration adiciona os campos de faixa etária e acompanhantes e configura somente o evento da Ana.
-4. Abra **Edge Functions** e crie/publique uma função chamada exatamente `rsvp-v18`, usando o conteúdo completo de `supabase/functions/rsvp-v18/index.ts`.
-5. Na configuração da função, deixe **Verify JWT** desativado. A função valida internamente o token aleatório do convidado e a chave privada do painel.
-6. Confirme que as secrets do projeto incluem:
-   - `SUPABASE_URL`
-   - chave pública: `SUPABASE_PUBLISHABLE_KEYS` ou `SUPABASE_ANON_KEY`
-   - chave de servidor: `SUPABASE_SECRET_KEYS` ou `SUPABASE_SERVICE_ROLE_KEY`
-   
-   A chave de servidor nunca deve ser colocada no `config.js), em HTML ou em qualquer arquivo público.
-7. Depois de publicar a função, execute `sql/04-gerar-link-privado-painel.sql` no SQL Editor. Guarde o link retornado: ele é o acesso privado ao painel. Não o publique nem o envie em grupos.
+Projeto Supabase utilizado: `fzmwqtfcjxqmblraoxoc` (o mesmo endereço que já está no `config.js`).
 
-**Importante:** não é necessário executar `sql/02-configurar-evento-exemplo.sql` se a migration da etapa 3 já foi executada. Esse arquivo é apenas uma alternativa para ajustar o cadastro do evento.
+## Diagnóstico verificado em 19/12/2026
 
-## Teste obrigatório antes de entregar
-Faça os testes em uma janela anônima ou em um navegador que ainda não tenha confirmado presença:
+- O projeto Supabase já tem a estrutura compartilhada de RSVP, RLS, `pgcrypto` no schema `extensions`, tabelas e a função de limite.
+- Existem outros eventos e 87 confirmações no banco. **Não apagar, recriar nem limpar essas tabelas/dados.**
+- A Edge Function `rsvp-v18` já existe e está ativa, mas o código publicado está atrás do arquivo atualizado do repositório.
+- O evento `ana-guilhermina-19-02-2027` ainda não existe em `public.rsvp_eventos`. É a principal razão para o formulário da Ana não conseguir registrar confirmações.
+- O convite já está configurado para usar lista Supabase, o evento correto, o endpoint `rsvp-v18` e limite de três acompanhantes.
 
-1. Abra o convite e confirme como titular sem acompanhantes.
-2. Consulte a confirmação e confira se nome e faixa etária aparecem corretamente.
-3. Faça outro teste com três acompanhantes, preenchendo nome, parentesco e faixa etária de cada um.
-4. Confira o resumo do convidado e o painel privado: devem aparecer o titular e os três acompanhantes, cada um com sua faixa etária.
-5. No mesmo navegador, altere a resposta e confirme que o painel atualiza os dados, sem duplicar o registro.
-6. Altere para “não poderei comparecer” e confira que o total de pessoas fica zero e não permanecem acompanhantes.
-7. Teste o limite: uma quarta pessoa adicional deve ser recusada.
+## O que precisa ser feito no Supabase
 
-Use nomes fictícios nos testes. Não use dados reais dos convidados para validar o sistema.
+### 1. Cadastrar o evento da Ana (SQL)
 
-## Diagnóstico rápido
-- **503 / serviço não configurado:** confira as secrets da Edge Function.
-- **404 / evento não configurado:** confira se a migration da Ana foi executada no projeto correto.
-- **Erro de coluna inexistente:** execute primeiro `sql/01-estrutura-rsvp.sql` e depois a migration da Ana.
-- **403 no painel:** gere novamente o link com `sql/04-gerar-link-privado-painel.sql`; executar esse SQL revoga o link anterior.
-- **429:** limite temporário de solicitações; aguarde e tente novamente.
+Abra o SQL Editor do projeto `fzmwqtfcjxqmblraoxoc` e execute o conteúdo completo de:
 
-## Limite do que está validado
-Os arquivos do repositório foram corrigidos. O RSVP só poderá ser considerado testado em produção depois que o SQL for executado, a Edge Function for publicada e os testes acima forem concluídos no Supabase/GitHub Pages.
+`supabase/migrations/202612180001_rsvp_ana.sql`
+
+Essa migration adiciona/garante os campos de faixa etária e acompanhantes e cadastra o evento com:
+- acompanhantes permitidos;
+- máximo de 3 acompanhantes adicionais ao titular;
+- nome e parentesco obrigatórios;
+- coleta de faixa etária ativada;
+- alteração de resposta permitida;
+- quantidade livre desativada;
+- notificações por e-mail desativadas.
+
+A migration foi preparada para preservar os demais eventos. Ela não apaga confirmações.
+
+**Não execute novamente `sql/01-estrutura-rsvp.sql` neste projeto:** a estrutura compartilhada já existe. Também não execute `sql/02-configurar-evento-exemplo.sql`; a migration específica da Ana já faz o cadastro.
+
+### 2. Atualizar a Edge Function existente
+
+Em **Edge Functions**, abra a função existente `rsvp-v18` e substitua o código pelo conteúdo completo de:
+
+`supabase/functions/rsvp-v18/index.ts`
+
+Depois clique em **Deploy updates**. Não crie outra função com outro nome. Mantenha **Verify JWT desativado**: a função faz sua própria validação por token aleatório do convidado e token secreto do painel.
+
+**Importante:** esta versão foi alinhada ao código compartilhado que já está publicado, preservando as regras configuráveis por evento, inclusive coleta de idade opcional e acompanhantes sem limite fixo (com limite técnico do banco). Não publique uma cópia antiga ou uma versão simplificada específica da Ana no projeto compartilhado.
+
+### 3. Secrets
+
+O código usa as variáveis que o Supabase injeta nas Edge Functions:
+- `SUPABASE_URL`
+- `SUPABASE_PUBLISHABLE_KEYS` ou, como compatibilidade, `SUPABASE_ANON_KEY`
+- `SUPABASE_SECRET_KEYS` ou, como compatibilidade, `SUPABASE_SERVICE_ROLE_KEY`
+
+Não copie uma chave secreta para o GitHub nem para `config.js`. A chave publicável que está no `config.js` já corresponde ao projeto. Não é necessário criar secrets de e-mail: as notificações da Ana estão desligadas.
+
+### 4. Gerar o link privado do painel
+
+Depois de executar a migration, abra novamente o SQL Editor e execute:
+
+`sql/04-gerar-link-privado-painel.sql`
+
+Copie e guarde o link retornado. Ele contém a chave privada do painel. Envie apenas à pessoa responsável pelo evento. **Executar esse SQL outra vez revoga o link anterior e gera outro.**
+
+## O que deve estar no GitHub
+
+O site estático e os arquivos já estão no repositório:
+- `config.js` com URL, chave publicável, ID do evento e nome da função;
+- `index.html`, `rsvp.js` e `rsvp.css`;
+- `painel-confirmacoes.html`;
+- artes e arquivos de mídia da pasta `assets/`.
+
+O GitHub Pages publica o site; ele não publica automaticamente SQL nem Edge Functions, a menos que exista uma integração/automação CI/CD configurada. Para este teste, atualize o Supabase manualmente conforme as etapas acima.
+
+## Teste depois da publicação
+
+1. Abra o convite publicado em uma janela anônima.
+2. Faça uma confirmação fictícia sem acompanhantes.
+3. Faça outra com três acompanhantes, preenchendo nome, parentesco e faixa etária de todos.
+4. Abra o link privado e confira se a lista mostra titular e acompanhantes em linhas individuais.
+5. Altere a resposta no mesmo navegador e confira se a lista atualiza sem duplicar o registro.
+6. Teste a resposta negativa.
+7. Tente adicionar um quarto acompanhante e confirme que o formulário bloqueia.
+
+## Verificação do cadastro do evento
+
+Depois da migration, esta consulta deve retornar exatamente uma linha, com `max_acompanhantes = 3`, `coletar_faixa_etaria = true`, `exigir_nome_acompanhantes = true`, `exigir_parentesco_acompanhantes = true` e `sem_limite_acompanhantes = false`:
+
+```sql
+select evento_id, ativo, permitir_alterar, permitir_acompanhantes,
+       max_acompanhantes, exigir_nome_acompanhantes,
+       exigir_parentesco_acompanhantes, coletar_faixa_etaria,
+       sem_limite_acompanhantes
+from public.rsvp_eventos
+where evento_id = 'ana-guilhermina-19-02-2027';
+```
+
+O RSVP só estará validado depois que a migration e a função forem publicadas e os testes de cadastro e leitura forem concluídos.
