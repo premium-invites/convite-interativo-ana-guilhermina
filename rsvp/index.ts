@@ -43,6 +43,22 @@ function fail(message: string, status = 400): Response {
 const eventPattern = /^[a-z0-9][a-z0-9-]{2,79}$/;
 const tokenPattern = /^[0-9a-f]{64}$/;
 const actionNames = new Set(['consultar', 'registrar', 'alterar', 'listar']);
+const ageNames = new Set(['crianca', 'adolescente', 'adulto']);
+function normalizeCompanions(input: unknown, expected: number, collectAge: boolean) {
+  if (!Array.isArray(input) || input.length !== expected || expected > 20) return null;
+  const result: Record<string, string | null>[] = [];
+  for (const raw of input) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const item = raw as Record<string, unknown>;
+    const nome = typeof item.nome === 'string' ? item.nome.normalize('NFKC').trim().replace(/\\s+/g, ' ') : '';
+    const parentesco = typeof item.parentesco === 'string' ? item.parentesco.trim().slice(0, 40) : '';
+    const faixa = typeof item.faixa_etaria === 'string' ? item.faixa_etaria : '';
+    if (nome.length < 2 || nome.length > 90 || /[\\u0000-\\u001f\\u007f]/.test(nome) || !parentesco || parentesco.length > 40) return null;
+    if (collectAge && !ageNames.has(faixa)) return null;
+    result.push({ nome, parentesco, faixa_etaria: collectAge ? faixa : null });
+  }
+  return result;
+}
 
 async function sha256(input: string): Promise<string> {
   const data = new TextEncoder().encode(input);
@@ -55,8 +71,10 @@ function toPublic(row: Record<string, unknown> | null) {
     nome: row.nome,
     presente: row.presente,
     pessoas: row.pessoas,
-    criadoEm: row.criado_em,
-    atualizadoEm: row.atualizado_em,
+    faixa_etaria: row.faixa_etaria || null,
+    acompanhantes: Array.isArray(row.acompanhantes) ? row.acompanhantes : [],
+    criado_em: row.criado_em,
+    atualizado_em: row.atualizado_em,
   };
 }
 function validPeople(presente: boolean, input: unknown, evento: Record<string, unknown>): number | null {
@@ -197,7 +215,7 @@ async function notifyEmail(eventoId: string, registro: Record<string, unknown>, 
       let exceeded=false;
       for(let offset=0;offset<5000;offset+=500){
         const {data,error}=await service.from('rsvp_confirmacoes')
-          .select('nome,presente,pessoas,criado_em,atualizado_em')
+          .select('nome,presente,pessoas,faixa_etaria,acompanhantes,criado_em,atualizado_em')
           .eq('evento_id',eventoId).order('criado_em',{ascending:true})
           .order('id',{ascending:true}).range(offset,offset+499);
         if(error)throw error;
@@ -252,9 +270,9 @@ Deno.serve(async (req: Request) => {
   if (!SUPABASE_URL || !SERVICE_KEY || !PUBLIC_KEY) return fail('Serviço ainda não configurado.', 503);
   try {
     const length = Number(req.headers.get('content-length') || 0);
-    if (length > 4096) return fail('Requisição grande demais.', 413);
+    if (length > 32768) return fail('Requisição grande demais.', 413);
     const raw = await req.text();
-    if (raw.length > 4096) return fail('Requisição grande demais.', 413);
+    if (raw.length > 32768) return fail('Requisição grande demais.', 413);
     let body: Record<string, unknown>;
     try { body = JSON.parse(raw); }
     catch { return fail('JSON inválido.'); }
@@ -306,7 +324,7 @@ Deno.serve(async (req: Request) => {
 
     const hash = await sha256(`${eventoId}:${body.token}`);
     const { data: existing, error: lookupError } = await service.from('rsvp_confirmacoes')
-      .select('id,nome,presente,pessoas,criado_em,atualizado_em')
+      .select('id,nome,presente,pessoas,faixa_etaria,acompanhantes,criado_em,atualizado_em')
       .eq('evento_id', eventoId).eq('token_hash', hash).maybeSingle();
     if (lookupError) throw lookupError;
     if (action === 'consultar') return answer({ registro: toPublic(existing) });
@@ -315,6 +333,14 @@ Deno.serve(async (req: Request) => {
     if (typeof body.presente !== 'boolean') return fail('Escolha Sim ou Não para sua presença.');
     const pessoas = validPeople(body.presente, body.pessoas, evento);
     if (pessoas === null) return fail('Quantidade de acompanhantes não permitida para este evento.');
+    const collectAge = true;
+    const faixa = body.presente && collectAge ? body.faixa_etaria : null;
+    if (body.presente && !ageNames.has(String(faixa))) return fail('Selecione a faixa etária do titular.');
+    const acompanhantes = body.presente
+      ? normalizeCompanions(body.acompanhantes, Math.max(0, pessoas - 1), collectAge)
+      : [];
+    if (acompanhantes === null) return fail('Confira os nomes, vínculos e faixas etárias dos acompanhantes.');
+    if (!body.presente && Array.isArray(body.acompanhantes) && body.acompanhantes.length) return fail('Não informe acompanhantes quando não comparecer.');
 
     if (action === 'registrar') {
       if (existing) return answer({ registro: toPublic(existing), jaExistia: true });
@@ -323,7 +349,7 @@ Deno.serve(async (req: Request) => {
       if (nome.length < 2 || nome.length > 90 || /[\u0000-\u001f\u007f]/.test(nome))
         return fail('Nome inválido. Informe entre 2 e 90 caracteres.');
       const { data: saved, error } = await service.from('rsvp_confirmacoes')
-        .insert({ evento_id: eventoId, token_hash: hash, nome, presente: body.presente, pessoas })
+        .insert({ evento_id: eventoId, token_hash: hash, nome, presente: body.presente, pessoas, faixa_etaria: faixa, acompanhantes })
         .select('id,nome,presente,pessoas,criado_em,atualizado_em').single();
       if (error?.code === '23505') {
         // Em caso de clique duplo, o primeiro registro permanece íntegro.
@@ -337,11 +363,11 @@ Deno.serve(async (req: Request) => {
     if (action === 'alterar') {
       if (!existing) return fail('Não foi encontrada confirmação neste navegador.', 404);
       if (!evento.permitir_alterar) return fail('Este evento não permite alterar a resposta.', 403);
-      if (existing.presente === body.presente && Number(existing.pessoas) === pessoas)
+      if (existing.presente === body.presente && Number(existing.pessoas) === pessoas && existing.faixa_etaria === faixa && JSON.stringify(existing.acompanhantes || []) === JSON.stringify(acompanhantes))
         return answer({ registro: toPublic(existing) });
       // Nome é imutável. A atualização só altera presença/quantidade.
       const { data: saved, error } = await service.from('rsvp_confirmacoes')
-        .update({ presente: body.presente, pessoas, atualizado_em: new Date().toISOString() })
+        .update({ presente: body.presente, pessoas, faixa_etaria: faixa, acompanhantes, atualizado_em: new Date().toISOString() })
         .eq('id', existing.id).eq('evento_id', eventoId).eq('token_hash', hash)
         .select('id,nome,presente,pessoas,criado_em,atualizado_em').single();
       if (error) throw error;

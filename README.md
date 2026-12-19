@@ -1,11 +1,33 @@
 # Ana Guilhermina — Premium Invites
 
-Publicação: extrair o ZIP, enviar todos os arquivos e a pasta assets para a raiz de `convite-interativo-ana-guilhermina`. Settings > Pages > Deploy from a branch > main > /(root). Preserve o Jekyll.
+## Publicação do convite
+O site estático continua em GitHub Pages. Não substitua nem remova as artes existentes.
+O modo de confirmação está ativado para a lista Supabase.
 
-RSVP: evento `ana-guilhermina-19-02-2027`, função `rsvp-v18`, chave pública e endpoint preservados. O backend deve ter o evento cadastrado e as notificações de e-mail habilitadas com o destinatário correto. O painel privado exige link com token gerado no backend; não publicar o token. O pacote não configura o banco. Políticas de acompanhantes e faixas etárias preservadas do master e sujeitas ao backend.
+## Configuração do Supabase — ordem obrigatória
+1. Abra o projeto Supabase já usado pelo Premium Invites Studio.
+2. Em **SQL Editor**, execute `supabase/migrations/202612180001_rsvp_ana.sql`.
+3. Em **Edge Functions**, crie/publice a função `rsvp-v18` usando o arquivo `supabase/functions/rsvp-v18/index.ts`.
+4. Desative **Verify JWT** para essa função. A função valida token aleatório por convidado e o token privado do painel.
+5. Confira as secrets do projeto: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEYS` (ou `SUPABASE_ANON_KEY`) e `SUPABASE_SECRET_KEYS` (ou `SUPABASE_SERVICE_ROLE_KEY`). Nunca coloque a chave secreta no site.
+6. O SQL deixa notificações de e-mail desativadas. Não precisa configurar Resend para testar RSVP.
 
-Atenção: o manual recebido contém orientação de crianças previamente convidadas, diferente da instrução de que crianças até 6 anos não necessitam de convite. A arte foi preservada; revisar/substituir antes de enviar aos convidados. O formulário contém a instrução correta.
+## Dados já alinhados
+- Evento: `ana-guilhermina-19-02-2027`
+- Função: `rsvp-v18`
+- Acompanhantes: até 3 adicionais ao titular.
+- Nome e parentesco de cada acompanhante obrigatórios.
+- Faixa etária do titular e de cada acompanhante obrigatória (0–10, 11–17, 18+).
+- O convidado pode alterar a resposta no mesmo navegador.
+- Lista privada: use o SQL `sql/04-gerar-link-privado-painel.sql`, alterando o evento e o nome do repositório antes de executar. Guarde o link retornado; não o publique no site.
 
-A chave Pix pessoal fica acessível no config.js público, conforme a funcionalidade solicitada. Preferir chave aleatória se desejar privacidade. Save the Date e lembrete produzidos separadamente e não integram o site.
+## Teste
+1. Publique os arquivos do site no GitHub Pages.
+2. Abra o convite num navegador em que ainda não confirmou presença.
+3. Faça uma confirmação com 1 titular e 1–3 acompanhantes.
+4. Confira se o painel lista cada pessoa, vínculo e faixa etária.
+5. Abra novamente no mesmo navegador, altere a resposta e confirme a atualização.
+6. Teste também uma resposta negativa e confira que não ficam acompanhantes vinculados.
 
-Editor: acrescente `?editor=1` à URL. As áreas estão ajustadas às artes atuais. Vídeo convertido para H.264, mantendo faixa de áudio; o master mantém vídeo mudo e música separada.
+## Importante
+O convite não pode ser considerado testado em produção até executar o SQL e publicar a Edge Function no Supabase. Este repositório contém os arquivos para isso; o deploy do Supabase é uma ação separada no seu painel.
