@@ -1,4 +1,4 @@
-/* Premium Invites Studio v1.8.3 — RSVP de convidados (sem credenciais secretas).
+/* Premium Invites Studio v1.8.5 — RSVP de convidados (sem credenciais secretas).
    O botão "Confirmar" chama PremiumRSVP.open() SOMENTE se usarListaSupabase=true.
    O banco/Edge Function é a autoridade; localStorage serve para reconhecer o navegador.
 */
