@@ -2,6 +2,10 @@
 -- Executar UMA VEZ no SQL Editor do projeto Supabase existente.
 -- Não modifica tabelas de álbum (fotos), buckets ou políticas anteriores.
 
+-- Necessário para gerar/verificar hashes dos links privados do painel.
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
+
 create table if not exists public.rsvp_eventos (
   evento_id text primary key check (evento_id ~ '^[a-z0-9][a-z0-9-]{2,79}$'),
   ativo boolean not null default true,
