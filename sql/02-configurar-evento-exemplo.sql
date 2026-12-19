@@ -5,7 +5,7 @@
 insert into public.rsvp_eventos
  (evento_id,ativo,permitir_alterar,permitir_acompanhantes,max_acompanhantes)
 values
- ('cliente-exemplo-2027',true,true,true,20)
+ ('ana-guilhermina-19-02-2027',true,true,true,20)
 on conflict (evento_id) do update set
  ativo=excluded.ativo,
  permitir_alterar=excluded.permitir_alterar,
@@ -14,7 +14,7 @@ on conflict (evento_id) do update set
 
 -- Sempre começar com NOTIFICAÇÕES DESATIVADAS. Ative em 03 após definir e-mail/Resend.
 insert into public.rsvp_email_config(evento_id,ativo,nome_evento,anexar_lista_excel)
-values ('cliente-exemplo-2027',false,'Nome da Cliente',true)
+values ('ana-guilhermina-19-02-2027',false,'Nome da Cliente',true)
 on conflict (evento_id) do nothing;
 
 -- Não é necessário cadastrar um e-mail para acessar o painel por link privado.
