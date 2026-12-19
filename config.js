@@ -27,7 +27,7 @@ window.CONFIG = {
     numero: "", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
     mensagem: "Olá! Gostaria de confirmar minha presença no aniversario da Ana Guilhermina."
   },
-  mapa: "https://maps.app.goo.gl/BBmwXiEGqV86evfm6?g_st=iw", // URL completa do Google Maps
+  mapa: "https://www.google.com/maps/place/Buffet+Leila+Malouf/@-15.5457742,-56.0987377,21z/data=!4m6!3m5!1s0x939db1a0e5133bbd:0x2a68108dcc9bd22f!8m2!3d-15.545846!4d-56.0985605!16s%2Fg%2F1tgwb_74?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", // URL completa do Google Maps
   contatoStudio: {
     numero: "5588988692212", // WhatsApp do estúdio para o pop-up Info
     mensagem: "Olá, vim pelo convite da Ana Guilhermina e gostaria de conhecer os convites da Premium Invites."
