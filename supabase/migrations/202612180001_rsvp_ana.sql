@@ -1,23 +1,12 @@
 -- Ana Guilhermina | RSVP v1.8.5
--- Execute UMA VEZ no projeto Supabase compartilhado antes de publicar a Edge Function.
--- Não remove nem altera dados de convites anteriores.
+-- Execute UMA VEZ no projeto Supabase compartilhado.
+-- A tabela de confirmações é compartilhada: não adicionar CHECKs globais que possam rejeitar dados históricos.
+-- A validação de acompanhantes e faixa etária é feita pela Edge Function conforme a configuração de cada evento.
 begin;
 
 alter table public.rsvp_confirmacoes
   add column if not exists faixa_etaria text,
   add column if not exists acompanhantes jsonb not null default '[]'::jsonb;
-
-do $$
-begin
-  if not exists (select 1 from pg_constraint where conname='rsvp_faixa_etaria_valida') then
-    alter table public.rsvp_confirmacoes add constraint rsvp_faixa_etaria_valida
-      check (faixa_etaria is null or faixa_etaria in ('crianca','adolescente','adulto'));
-  end if;
-  if not exists (select 1 from pg_constraint where conname='rsvp_acompanhantes_array') then
-    alter table public.rsvp_confirmacoes add constraint rsvp_acompanhantes_array
-      check (case when jsonb_typeof(acompanhantes)='array' then jsonb_array_length(acompanhantes)<=20 else false end);
-  end if;
-end $$;
 
 insert into public.rsvp_eventos
  (evento_id,ativo,permitir_alterar,permitir_acompanhantes,max_acompanhantes,
