@@ -25,7 +25,7 @@ window.CONFIG = {
   // 2. CONTATOS E LINKS (substituir os exemplos, não reutilizar dados de clientes)
   whatsapp: {
     numero: "", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
-    mensagem: "Olá! Gostaria de confirmar minha presença."
+    mensagem: "Olá! Gostaria de confirmar minha presença no aniversario da Ana Guilhermina."
   },
   mapa: "https://maps.app.goo.gl/BBmwXiEGqV86evfm6?g_st=iw", // URL completa do Google Maps
   contatoStudio: {
@@ -138,8 +138,11 @@ window.CONFIG = {
   },
 
   // 8. PIX (botão em tela de presentes ou na página principal)
-  pix: {left:25.0,top:73.65,width:50.0,height:4.43},
-
+  pix: {
+  chave: "65984511112",
+  tela: "presentes02",
+  texto: "Copiar chave Pix"
+},
   // 9. MÚSICA E VÍDEO
   midia: {
     volume: 0.5,
