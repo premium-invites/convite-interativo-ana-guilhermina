@@ -1,4 +1,4 @@
--- Ana Guilhermina | RSVP v1.8.4
+-- Ana Guilhermina | RSVP v1.8.5
 -- Execute UMA VEZ no projeto Supabase compartilhado antes de publicar a Edge Function.
 -- Não remove nem altera dados de convites anteriores.
 begin;
