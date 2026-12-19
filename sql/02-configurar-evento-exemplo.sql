@@ -1,4 +1,4 @@
--- Ana Guilhermina — RSVP v1.8.4
+-- Ana Guilhermina — RSVP v1.8.5
 -- Preferencialmente use a migration supabase/migrations/202612180001_rsvp_ana.sql.
 -- Este arquivo permanece como alternativa de cadastro/ajuste do evento.
 insert into public.rsvp_eventos
