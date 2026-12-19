@@ -301,7 +301,7 @@ Deno.serve(async (req: Request) => {
       const registros: Record<string, unknown>[] = [];
       for (let offset = 0; offset < 10000; offset += 500) {
         const { data: pagina, error } = await service.from('rsvp_confirmacoes')
-          .select('nome,presente,pessoas,criado_em,atualizado_em')
+          .select('nome,presente,pessoas,faixa_etaria,acompanhantes,criado_em,atualizado_em')
           .eq('evento_id', eventoId).order('criado_em', { ascending: true })
           .order('id', { ascending: true }).range(offset, offset + 499);
         if (error) throw error;
@@ -350,7 +350,7 @@ Deno.serve(async (req: Request) => {
         return fail('Nome inválido. Informe entre 2 e 90 caracteres.');
       const { data: saved, error } = await service.from('rsvp_confirmacoes')
         .insert({ evento_id: eventoId, token_hash: hash, nome, presente: body.presente, pessoas, faixa_etaria: faixa, acompanhantes })
-        .select('id,nome,presente,pessoas,criado_em,atualizado_em').single();
+        .select('id,nome,presente,pessoas,faixa_etaria,acompanhantes,criado_em,atualizado_em').single();
       if (error?.code === '23505') {
         // Em caso de clique duplo, o primeiro registro permanece íntegro.
         return fail('Você já possui uma confirmação neste navegador. Abra novamente para consultar.', 409);
@@ -369,7 +369,7 @@ Deno.serve(async (req: Request) => {
       const { data: saved, error } = await service.from('rsvp_confirmacoes')
         .update({ presente: body.presente, pessoas, faixa_etaria: faixa, acompanhantes, atualizado_em: new Date().toISOString() })
         .eq('id', existing.id).eq('evento_id', eventoId).eq('token_hash', hash)
-        .select('id,nome,presente,pessoas,criado_em,atualizado_em').single();
+        .select('id,nome,presente,pessoas,faixa_etaria,acompanhantes,criado_em,atualizado_em').single();
       if (error) throw error;
       scheduleEmail(eventoId, saved as Record<string, unknown>, 'alterar');
       return answer({ registro: toPublic(saved) });
