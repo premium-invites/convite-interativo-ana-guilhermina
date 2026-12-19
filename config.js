@@ -77,7 +77,7 @@ window.CONFIG = {
   funcionalidades: {
     carta: true,
     video: true,       // requer assets/video.mp4
-    musica: true,      // requer assets/musica.m4a ou MP3 real (ver INSTRUCOES-DE-USO.md)
+    musica: true,      // requer assets/musica.m4a ou MP3 real (ver README.md)
     confirmar: true,
     localizacao: true,
     manual: true,
