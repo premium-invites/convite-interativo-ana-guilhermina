@@ -20,7 +20,7 @@ O modo de confirmação está ativado para a lista Supabase.
 - Nome e parentesco de cada acompanhante obrigatórios.
 - Faixa etária do titular e de cada acompanhante obrigatória (0–10, 11–17, 18+).
 - O convidado pode alterar a resposta no mesmo navegador.
-- Lista privada: use o SQL `sql/04-gerar-link-privado-painel.sql` já preenchido para este convite. Execute e guarde o link retornado; não o publique no site. Guarde o link retornado; não o publique no site.
+- Lista privada: use o SQL `sql/04-gerar-link-privado-painel.sql` já preenchido para este convite. Execute e guarde o link retornado; não o publique no site.
 
 ## Teste
 1. Publique os arquivos do site no GitHub Pages.
