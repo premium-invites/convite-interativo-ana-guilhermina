@@ -1,4 +1,4 @@
-/* Premium Invites Studio v1.4 — Formulário RSVP adaptado às cores do convite */
+/* Premium Invites Studio v1.8.5 — Formulário RSVP adaptado às cores do convite */
 #rsvpScrim[hidden], #rsvpScrim [hidden] { display: none !important; }
 #rsvpScrim.rsvp-scrim {
   position:fixed; top:var(--rsvp-top,0px); left:0; right:0; height:var(--rsvp-height,100dvh); z-index:1000; display:flex; align-items:center; justify-content:center;
