@@ -12,4 +12,7 @@ on conflict (evento_id) do update set
 
 insert into public.rsvp_email_config(evento_id,ativo,nome_evento,anexar_lista_excel)
 values ('ana-guilhermina-19-02-2027',false,'Ana Guilhermina — XV anos',true)
-on conflict (evento_id) do nothing;
+on conflict (evento_id) do update set
+ ativo=false,
+ nome_evento=excluded.nome_evento,
+ anexar_lista_excel=excluded.anexar_lista_excel;
