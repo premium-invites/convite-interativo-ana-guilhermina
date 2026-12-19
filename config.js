@@ -1,5 +1,5 @@
 /* ===========================================================================
-   PREMIUM INVITES STUDIO — CONFIG.JS MESTRE v1.8.3 — EDITOR + PREVIEW + RSVP SUPABASE
+   PREMIUM INVITES STUDIO — CONFIG.JS MESTRE v1.8.5 — EDITOR + PREVIEW + RSVP SUPABASE
    PARA NOVO CLIENTE: edite SOMENTE este config.js e substitua as artes.
    NÃO precisa editar o index.html e NÃO coloque nome do repositório aqui.
 
@@ -40,7 +40,7 @@ window.CONFIG = {
   // 3. RSVP: alterne sem editar o index.html
   // false = confirmação tradicional por WhatsApp; true = formulário e lista Supabase.
   // Os dados do banco e a autorização da cliente são configurados separadamente
-  // no Supabase (consulte INSTRUCOES-DE-USO.md (fora do site)).
+  // no Supabase (consulte o README.md do repositório (fora do site)).
   // Navegação v1.8.2: opções independentes, sem alterar RSVP ou álbum.
   navegacao: {
     abrirLinksNaMesmaAba: true,
