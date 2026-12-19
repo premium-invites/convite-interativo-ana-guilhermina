@@ -1,7 +1,7 @@
 /**
  * Premium Invites Studio | RSVP v1.8.5 | Supabase Edge Function
  * Deploy com verify_jwt=false: ações de convidados usam token aleatório;
- * relatório privado EXIGE JWT de Supabase Auth + e-mail autorizado por evento.
+ * painel privado exige token secreto gerado no SQL; autenticação por e-mail é fallback para eventos sem link privado.
  * Chaves secretas ficam exclusivamente nas variáveis do Supabase.
  */
 import { createClient } from 'npm:@supabase/supabase-js@2.95.0';
