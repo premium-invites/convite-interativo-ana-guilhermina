@@ -8,10 +8,8 @@
   <meta name="theme-color" content="#0d1b35">
   <meta name="robots" content="noindex,nofollow">
   {% comment %}Master v1.3: Jekyll do GitHub Pages gera URLs absolutas para o WhatsApp. Sem Actions.{% endcomment %}
-  {% assign social_host = site.github.url | default: site.url %}
-  {% assign social_path = site.github.baseurl | default: site.baseurl %}
-  {% assign base_social = social_host | append: social_path %}
-  {% assign foto_social = base_social | append: '/assets/preview-whatsapp.jpg?v=2' %}
+  {% assign base_social = 'https://premium-invites.github.io/convite-interativo-ana-guilhermina' %}
+  {% assign foto_social = base_social | append: '/assets/preview-whatsapp.jpg?v=3' %}
   {% assign nome_social = site.github.repository_name | default: site.title | default: 'Convite especial' | remove: 'convite-interativo-' | remove: 'convite-' | replace: '-', ' ' | capitalize %}
   <title>{{ nome_social | escape }} • Convite Especial | Premium Invites</title>
   <meta name="description" content="Um convite especial da Premium Invites. Abra e descubra os detalhes da celebração.">
