@@ -95,6 +95,7 @@ window.CONFIG = {
     dresscode: "assets/dresscode.webp",
     presentes: "assets/presentes.webp",
     presentes02: "assets/presentes-02.webp",
+    presentes03: "assets/presentes-03.webp",
     localizacao: "assets/localizacao.webp",
     info: "assets/info.webp",
     // IMPORTANTE iPhone: o formato do arquivo deve corresponder à extensão.
@@ -140,7 +141,7 @@ window.CONFIG = {
   // 8. PIX (botão em tela de presentes ou na página principal)
   pix: {
   chave: "65984511112",
-  tela: "presentes02",
+  tela: "presentes",
   texto: "Copiar chave Pix"
 },
   // 9. MÚSICA E VÍDEO
@@ -158,54 +159,22 @@ window.CONFIG = {
   // Copie estes dois blocos e substitua os correspondentes no config.js.
 // IMPORTANTE: mantenha principal.layout: "manual" para respeitar as posições editadas.
 hotspots: {
-  "confirm": {
-    "left": 13.06,
-    "top": 42.71,
-    "width": 23.89,
-    "height": 13.65
-  },
-  "map": {
-    "left": 37.69,
-    "top": 42.71,
-    "width": 24.26,
-    "height": 13.65
-  },
-  "gift": {
-    "left": 62.31,
-    "top": 42.71,
-    "width": 23.98,
-    "height": 13.65
-  },
-  "dress": {
-    "left": 22.96,
-    "top": 56.56,
-    "width": 23.98,
-    "height": 13.44
-  },
-  "manual": {
-    "left": 52.04,
-    "top": 56.56,
-    "width": 24.35,
-    "height": 13.44
-  },
-  "info": {
-    "left": 44.54,
-    "top": 70.21,
-    "width": 10.28,
-    "height": 5.94
-  },
+  "voltarPresentes03": {"left": 17.5, "top": 77.66, "width": 65.0, "height": 5.31},
+  "anteriorPresentes03": {"left": 30.0, "top": 71.56, "width": 10.0, "height": 5.62},
+  "proximoPresentes02": {"left": 60.0, "top": 71.41, "width": 9.72, "height": 5.62},
+  "confirm": {"left": 12.78, "top": 42.81, "width": 24.44, "height": 13.75},
+  "map": {"left": 37.78, "top": 42.81, "width": 24.17, "height": 13.75},
+  "gift": {"left": 62.22, "top": 42.81, "width": 24.44, "height": 13.75},
+  "dress": {"left": 22.78, "top": 56.41, "width": 24.17, "height": 13.75},
+  "manual": {"left": 51.94, "top": 56.41, "width": 24.44, "height": 13.75},
+  "info": {"left": 45.0, "top": 78.44, "width": 9.72, "height": 5.47},
   "album": {
     "left": 38,
     "top": 80,
     "width": 24,
     "height": 13.5
   },
-  "pix": {
-    "left": 25.28,
-    "top": 70.9,
-    "width": 54,
-    "height": 7
-  },
+  "pix": {"left": 18.06, "top": 69.06, "width": 63.61, "height": 5.47},
   "voltarManual": {
     "left": 26.02,
     "top": 79.06,
@@ -218,12 +187,7 @@ hotspots: {
     "width": 52.41,
     "height": 7.29
   },
-  "voltarPresentes": {
-    "left": 17.13,
-    "top": 74.43,
-    "width": 65.74,
-    "height": 5.57
-  },
+  "voltarPresentes": {"left": 17.78, "top": 81.25, "width": 64.44, "height": 5.16},
   "contatoInfo": {
     "left": 37.69,
     "top": 63.47,
@@ -242,24 +206,9 @@ hotspots: {
     "width": 60,
     "height": 9
   },
-  "proximoPresentes": {
-    "left": 60.28,
-    "top": 68.44,
-    "width": 9.26,
-    "height": 5.21
-  },
-  "anteriorPresentes": {
-    "left": 29.07,
-    "top": 79.06,
-    "width": 10.65,
-    "height": 5.57
-  },
-  "voltarPresentes02": {
-    "left": 17.5,
-    "top": 84.79,
-    "width": 65,
-    "height": 5
-  },
+  "proximoPresentes": {"left": 60.0, "top": 75.16, "width": 9.72, "height": 5.47},
+  "anteriorPresentes": {"left": 30.0, "top": 71.41, "width": 10.0, "height": 5.62},
+  "voltarPresentes02": {"left": 17.5, "top": 77.5, "width": 65.0, "height": 5.31},
   "abrirMapa": {
     "left": 19.54,
     "top": 70.57,
@@ -302,6 +251,9 @@ hotspots: {
   "voltarPresentes": "invisivel",
   "contatoInfo": "invisivel",
   "fecharInfo": "glass",
+  "proximoPresentes02": "invisivel",
+  "anteriorPresentes03": "invisivel",
+  "voltarPresentes03": "invisivel",
   "proximoPresentes": "invisivel",
   "anteriorPresentes": "invisivel",
   "voltarPresentes02": "invisivel",
